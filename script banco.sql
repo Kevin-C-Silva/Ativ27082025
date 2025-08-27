@@ -1,28 +1,27 @@
 create database bdOlimpicos2108;
 use bdOlimpicos2108;
 
-Create table Modalidades(
+create table Modalidades(
 codModalidade int primary key auto_increment,
 nomeModalidade varchar(50)
 );
 
-INSERT INTO Modalidades (nomeModalidade) VALUES
+insert into Modalidades (nomeModalidade) values
 ('Atletismo'),('Natação'),('Vôlei de Quadra'),('Vôlei de Praia');
 
 select * from Modalidades;
 
-Create table Provas(
+create table Provas(
 codProva int primary key auto_increment,
 nomeProva varchar(100),
 codModalidade int
 );
 
+alter table Provas add constraint Fk_Modalidades foreign key (codModalidade) references Modalidades(codModalidade);
 
-alter table Provas add constraint Fk_Modalidades foreign key(codModalidade) references Modalidades(codModalidade);
-
-insert into Provas (nomeProva, codModalidade)
-values('10000m Feminino',1),
- ('10000m Masculino', 1),
+insert into Provas (nomeProva, codModalidade) values
+('10000m Feminino',1),
+('10000m Masculino', 1),
 ('100m Feminino', 1),
 ('100m Masculino', 1),
 ('100m com barreiras Feminino', 1),
@@ -88,12 +87,10 @@ values('10000m Feminino',1),
 ('Salto em Distância Feminino', 1),
 ('Salto em Distância Masculino', 1);
  
+select * from Provas;
+select * from Modalidades; 
 
- select * from Provas;
- select * from Modalidades;
- 
-
- INSERT INTO provas (nomeProva, codModalidade) VALUES
+insert into provas (nomeProva, codModalidade) values
 ('100m Borboleta Feminino', 2),
 ('100m Borboleta Masculino', 2),
 ('100m Costas Feminino', 2),
@@ -142,21 +139,18 @@ values('10000m Feminino',1),
 ('Revezamento 4x200m Livre Masculino', 2),
 ('Revezamento 4x200m Nado Livre Feminino', 2);
 
+select * from Provas where codModalidade = 2;
+select * from Modalidades;
 
- select * from Provas where codModalidade = 2;
- select * from Modalidades;
-
-
- insert into Provas (nomeProva, codModalidade)
- values ('Volei de quadra Masculino',3),
-		('Volei de quadra feminino',3);
+insert into Provas (nomeProva, codModalidade) values 
+('Volei de quadra Masculino',3),
+('Volei de quadra feminino',3);
  
- insert into Provas (nomeProva, codModalidade)
- values ('Volei de praia Masculino',4),
-		('Volei de praia feminino',4);
+insert into Provas (nomeProva, codModalidade) values 
+('Volei de praia Masculino',4),
+('Volei de praia feminino',4);
 
-
-CREATE TABLE Estados (
+create table Estados(
   codEstado int primary key auto_increment,
   nomeEstado varchar(255) not null
 );
@@ -167,7 +161,7 @@ nomeCidade varchar(255) not null,
 codEstado int
 );
 
-INSERT INTO Estados(nomeEstado) VALUES
+insert into Estados(nomeEstado) values
 ('Acre'),
 ('Alagoas'),
 ('Alemanha'),
@@ -222,8 +216,7 @@ INSERT INTO Estados(nomeEstado) VALUES
 ('Uruguai'),
 ('nan');
 
-
- insert into Cidades (nomeCidade,codEstado) values
+insert into Cidades (nomeCidade,codEstado) values
 ('?', 50),
 ('Adamantina', 50),
 ('Aguaí', 50),
@@ -367,34 +360,32 @@ INSERT INTO Estados(nomeEstado) VALUES
 ('Votorantim', 50),
 ('Álvares Machado', 50);
 
-
 -- Criando a FK cidade
 alter table Cidades add constraint FK_Estado foreign key(codEstado) references Estados(codEstado);
 
-
-CREATE TABLE Edicao (
+create table Edicao (
   codEdicao int primary key auto_increment,
   ano int,
   sede varchar(30)
 );
 
-CREATE TABLE Atletas (
+create table Atletas (
   codAtleta int primary key auto_increment,
   nomeAtleta varchar(255),
   dataNascimento varchar(20),
   sexo char(1),
-  altura decimal(5,2) DEFAULT NULL,
-  peso decimal(5,2) DEFAULT NULL,
+  altura decimal(5,2) default null,
+  peso decimal(5,2) default null,
   codCidade int
 );
 
-CREATE TABLE Resultadosatletas (
+create table Resultadosatletas (
   codAtletaRes int primary key auto_increment,
   codAtleta int,
   codProva int,
   codEdicao int,
-  resultado varchar(255) DEFAULT NULL,
-  medalha varchar(255) DEFAULT NULL
+  resultado varchar(255) default null,
+  medalha varchar(255) default null
 );
 
 -- Criando as FKs das tabelas
@@ -403,8 +394,7 @@ alter table Resultadosatletas add constraint fk_codAtleta foreign key(codAtleta)
 alter table Resultadosatletas add constraint fk_codProva foreign key(codProva) references Provas(codProva); 
 alter table Resultadosatletas add constraint fk_codEdicao foreign key(codEdicao) references Edicao(codEdicao); 
 
-
-INSERT INTO Edicao (ano, sede) VALUES
+insert into Edicao (ano, sede) values
 (1900, 'Paris'),
 (1920, 'Antuérpia'),
 (1924, 'Paris'),
@@ -433,8 +423,8 @@ INSERT INTO Edicao (ano, sede) VALUES
 (2028, 'Los Angeles'),
 (2032, 'Brisbane');
 
-INSERT INTO Atletas (nomeAtleta, dataNascimento, sexo, altura, peso, codCidade) 
-VALUES('Adhemar Ferreira da Silva', '1927-09-29', 'M', NULL, NULL, 129),
+insert into Atletas (nomeAtleta, dataNascimento, sexo, altura, peso, codCidade) values
+('Adhemar Ferreira da Silva', '1927-09-29', 'M', NULL, NULL, 129),
 ('Aderval Luiz Arvani', '1949-01-07', 'M', NULL, NULL, 129),
 ('Stephanie Balduccini', '2004-09-20', 'F',NULL, NULL, 129),
 ('Thaissa Barbosa Presti', '1988-04-26', 'F',NULL, NULL, 129),
@@ -443,88 +433,96 @@ VALUES('Adhemar Ferreira da Silva', '1927-09-29', 'M', NULL, NULL, 129),
 ('Marcelo Teles Negrão', '1972-10-10', 'M', NULL, NULL, 129),
 ('Fofão', '1970-03-10', 'F', NULL, NULL, 129);
 
+insert into Resultadosatletas(codAtleta, codProva, codEdicao, resultado, medalha) values 
+(8,115,18,'3°Lugar','Bronze'),
+(8,115,19,'3°Lugar','Bronze'),
+(8,115,20,'4°Lugar',''),
+(8,115,21,'1°Lugar','Ouro');
 
-insert into Resultadosatletas(codAtleta, codProva, codEdicao, resultado, medalha)
-values (8,115,18,'3°Lugar','Bronze'),
-	   (8,115,19,'3°Lugar','Bronze'),
-       (8,115,20,'4°Lugar',''),
-       (8,115,21,'1°Lugar','Ouro');
- 
+insert into Resultadosatletas(codAtleta, codProva, codEdicao, resultado, medalha) values 
+(1,60,6,'8°Lugar',''),
+(1,60,7,'1°Lugar','Ouro'),
+(1,60,8,'1°Lugar','Ouro'),
+(1,60,9,'14°Lugar','');       
 
-insert into Resultadosatletas(codAtleta, codProva, codEdicao, resultado, medalha)
-values (1,60,6,'8°Lugar',''),
-	   (1,60,7,'1°Lugar','Ouro'),
-       (1,60,8,'1°Lugar','Ouro'),
-       (1,60,9,'14°Lugar','');       
-
-insert into Resultadosatletas(codAtleta, codProva, codEdicao, resultado, medalha)
-values (3,109,24,'Eliminada na primeira fase',''),
-	   (3,105,24,'Eliminada na primeira fase',''),
-       (3,113,25,'7°Lugar',''),
-       (3,102,25,'Eliminada nas preliminares',''),      
-       (3,110,25,'Eliminada nas preliminares','');       
+insert into Resultadosatletas(codAtleta, codProva, codEdicao, resultado, medalha) values 
+(3,109,24,'Eliminada na primeira fase',''),
+(3,105,24,'Eliminada na primeira fase',''),
+(3,113,25,'7°Lugar',''),
+(3,102,25,'Eliminada nas preliminares',''),      
+(3,110,25,'Eliminada nas preliminares','');       
        
 -- Adicionando Modalidade
-insert into Modalidades(nomeModalidade)
-values('Ginástica Artística');
+insert into Modalidades(nomeModalidade) values ('Ginástica Artística');
 
 -- Adicionando a Atleta
-insert into Atletas (nomeAtleta, dataNascimento, Sexo, altura, peso, codCidade)
-values('Rebeca Rodrigues de Andrade','08-05-1999','F', 1.51, 46,47);
+insert into Atletas (nomeAtleta, dataNascimento, Sexo, altura, peso, codCidade) values ('Rebeca Rodrigues de Andrade','08-05-1999','F', 1.51, 46,47);
 
-
-
-
-insert into Provas (nomeProva, codModalidade) values ('Individual All-ARound Feminino',5),('Equipes Feminino',5),('Solo Feminino',5),('Barras Assimétricas Feminino',5),('Trave de Equilibrio Feminino',5),('Barras Assimétricas Feminino',5),
-('Salto sobre a mesa Femininino',5),('Solo Feminino',5),('Individual All-Around Feminino',5),('Equipes Feminino',5),('Individual Geral Feminino',5),('Solo Feminino',5),
-('Salto sobre a mesa Feminino',5),('Trave de Equilibrio Feminino',5);
-
+insert into Provas (nomeProva, codModalidade) values ('Individual All-ARound Feminino',5),
+('Equipes Feminino',5),
+('Solo Feminino',5),
+('Barras Assimétricas Feminino',5),
+('Trave de Equilibrio Feminino',5),
+('Barras Assimétricas Feminino',5),
+('Salto sobre a mesa Femininino',5),
+('Solo Feminino',5),
+('Individual All-Around Feminino',5),
+('Equipes Feminino',5),
+('Individual Geral Feminino',5),
+('Solo Feminino',5),
+('Salto sobre a mesa Feminino',5),
+('Trave de Equilibrio Feminino',5);
 
 select * from resultadosatletas;
 
-insert into resultadosatletas(codAtleta, codProva, codEdicao, resultado, medalha) values(9,118,23,'11°Lugar',''),(9,119,23,'8°Lugar',''),(9,120,23,'Não se classificou para a final',''),
-(9,121,23,'Não se classificou para a final',''),(9,122,23,'Não se classificou para a final',''),(9,121,24,'Não se classificou para a final',''),
-(9,125,24,'1°Lugar','Ouro'),(9,120,24,'5°Lugar',''),(9,118,24,'2°Lugar','Prata'),(9,119,25,'3°Lugar','Bronze'),(9,124,25,'2°Lugar','Prata'),
-(9,120,25,'1°Lugar','Ouro'),(9,125,25,'2°Lugar','Prata'),(9,122,25,'4°Lugar','');
+insert into resultadosatletas(codAtleta, codProva, codEdicao, resultado, medalha) values(9,118,23,'11°Lugar',''),
+(9,119,23,'8°Lugar',''),
+(9,120,23,'Não se classificou para a final',''),
+(9,121,23,'Não se classificou para a final',''),
+(9,122,23,'Não se classificou para a final',''),
+(9,121,24,'Não se classificou para a final',''),
+(9,125,24,'1°Lugar','Ouro'),
+(9,120,24,'5°Lugar',''),
+(9,118,24,'2°Lugar','Prata'),
+(9,119,25,'3°Lugar','Bronze'),
+(9,124,25,'2°Lugar','Prata'),
+(9,120,25,'1°Lugar','Ouro'),
+(9,125,25,'2°Lugar','Prata'),
+(9,122,25,'4°Lugar','');
 
-
-
-
-SELECT 
+select
     a.nomeAtleta,
     a.dataNascimento,
-    c.nomeCidade AS cidadeNascimento,
-    e.nomeEstado AS estadoNascimento,
+    c.nomeCidade as cidadeNascimento,
+    e.nomeEstado as estadoNascimento,
     m.nomeModalidade,
     p.nomeProva,
     ra.resultado,
     ra.medalha,
-    ed.ano AS anoEdicao,
+    ed.ano as anoEdicao,
     ed.sede
-FROM resultadosatletas ra
-INNER JOIN atletas a ON ra.codAtleta = a.codAtleta
-INNER JOIN cidades c ON a.codCidade = c.codCidade
-INNER JOIN estados e ON c.codEstado = e.codEstado
-INNER JOIN provas p ON ra.codProva = p.codProva
-INNER JOIN modalidades m ON p.codModalidade = m.codModalidade
-INNER JOIN edicao ed ON ra.codEdicao = ed.codEdicao;
+from resultadosatletas ra
+inner join atletas a on ra.codAtleta = a.codAtleta
+inner join cidades c on a.codCidade = c.codCidade
+inner join estados e on c.codEstado = e.codEstado
+inner join provas p on ra.codProva = p.codProva
+inner join modalidades m on p.codModalidade = m.codModalidade
+inner join edicao ed on ra.codEdicao = ed.codEdicao;
 
-
-insert into Atletas (nomeAtleta, dataNascimento,sexo,altura,peso,codCidade)
-values ('Fabiana Marcelino Claudino','21-01-1985','F',null,null,129),
-       ('Mareanne "Mari" Steinbrecher','23-08-1983','F',null,null,129),
-	   ('Sheila Tavares de Castro Blassioli','01-07-1983','F',null,null,129);
+insert into Atletas (nomeAtleta, dataNascimento,sexo,altura,peso,codCidade) values 
+('Fabiana Marcelino Claudino','21-01-1985','F',null,null,129),
+('Mareanne "Mari" Steinbrecher','23-08-1983','F',null,null,129),
+('Sheila Tavares de Castro Blassioli','01-07-1983','F',null,null,129);
   
- insert into resultadosatletas(codAtleta, codProva, codEdicao, resultado, medalha)
- values(10,115,21,'1°Lugar','Ouro'),(11,115,21,'1°Lugar','Ouro'),(12,115,21,'1°Lugar','Ouro');
+insert into resultadosatletas(codAtleta, codProva, codEdicao, resultado, medalha) values
+(10,115,21,'1°Lugar','Ouro'),
+(11,115,21,'1°Lugar','Ouro'),
+(12,115,21,'1°Lugar','Ouro');
   
-insert into Atletas(nomeAtleta, dataNascimento, sexo, altura, peso, codCidade)
-values('Fernanda Neves Beling','05-12-1982','F',null,null,129);
+insert into Atletas(nomeAtleta, dataNascimento, sexo, altura, peso, codCidade) values ('Fernanda Neves Beling','05-12-1982','F',null,null,129);
 
-insert into Modalidades(nomeModalidade)
-values('Basquete');
+insert into Modalidades(nomeModalidade) values ('Basquete');
 
-insert into Provas (nomeProva, codModalidade)
-values('Basquete Feminino',5);
+insert into Provas (nomeProva, codModalidade) values ('Basquete Feminino',5);
 
 insert into resultadosatletas(codAtleta, codProva, codEdicao, resultado, medalha) values(13,119,21,'11°Lugar','');

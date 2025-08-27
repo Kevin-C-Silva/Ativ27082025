@@ -1,7 +1,5 @@
 ﻿@model POlimpicos.Models.Provas;
 
-
-
 <!doctype html>
 <html>
 
@@ -12,7 +10,6 @@
 
 <body>
     <form asp-action="Criar" method="Post">
-
         <label>Nome da prova:</label>
         <input asp-for="nomeProva" type="text" required />
         <span asp-validation-for="nomeProva"></span>

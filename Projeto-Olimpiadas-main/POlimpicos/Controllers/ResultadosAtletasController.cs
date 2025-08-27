@@ -4,8 +4,6 @@ using MySql.Data.MySqlClient;
 using POlimpicos.Models;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-
-
 namespace POlimpicos.Controllers
 {
     public class ResultadosAtletasController : Controller
@@ -16,9 +14,6 @@ namespace POlimpicos.Controllers
         {
             return View();
         }
-
-       
-
 
         [HttpPost]
         public IActionResult Cadastrar(Resultadosatletas resultados)
@@ -40,7 +35,6 @@ namespace POlimpicos.Controllers
             }
             return RedirectToAction("Index");
         }
-
 
         private List<Provas> GetProvas()
         {
@@ -100,7 +94,6 @@ namespace POlimpicos.Controllers
             return View();
         }
 
-
         private IEnumerable<SelectListItem> GetEdi()
         {
             var itens = new List<SelectListItem>();
@@ -124,6 +117,5 @@ namespace POlimpicos.Controllers
             }
             return itens;
         }
-
     }
 }
